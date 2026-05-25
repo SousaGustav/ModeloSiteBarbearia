@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Cut - Barbearia Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/128/8837/8837972.png"> 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { gold: '#D4AF37', goldLight: '#F4E4BA', dark: '#0A0A0A', darkGray: '#1A1A1A', grayDark: '#2D2D2D' },
+                    fontFamily: { playfair: ['Playfair Display', 'serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: #0A0A0A; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,0.3); }
+        .card-service { background: linear-gradient(145deg, #1A1A1A 0%, #0F0F0F 100%); border: 1px solid #2D2D2D; }
+        .card-service:hover { border-color: #D4AF37; transform: translateY(-5px); }
+        .time-slot { transition: all 0.2s ease; }
+        .time-slot:hover:not(.disabled) { border-color: #D4AF37; color: #D4AF37; }
+        .time-slot.selected { background: #D4AF37; color: #0A0A0A; border-color: #D4AF37; }
+        .time-slot.disabled { opacity: 0.3; cursor: not-allowed; }
+        .modal-overlay { animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-content { animation: slideUp 0.3s ease; }
+        input:focus, select:focus { outline: none; border-color: #D4AF37; }
+        .step-indicator { transition: all 0.3s ease; }
+        .step-indicator.active { background: #D4AF37; color: #0A0A0A; }
+        .step-indicator.completed { background: #2D2D2D; color: #D4AF37; }
+    </style>
+</head>
+<body class="text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-dark/95 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="font-playfair text-2xl font-bold text-gold">Royal<span class="text-white">Cut</span></a>
+            <div class="hidden md:flex gap-8 text-sm">
+                <a href="#servicos" class="hover:text-gold transition-colors">Serviços</a>
+                <a href="#agendamento" class="hover:text-gold transition-colors">Agendar</a>
+                <a href="#contato" class="hover:text-gold transition-colors">Contato</a>
+            </div>
+            <a href="#agendamento" class="btn-gold px-5 py-2 rounded-full text-dark font-semibold text-sm">Agendar</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20" style="background: linear-gradient(180deg, #0A0A0A 0%, #1A1A1A 50%, #0A0A0A 100%);">
+        <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23D4AF37\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        <div class="text-center px-4 max-w-4xl mx-auto relative z-10">
+            <p class="text-gold uppercase tracking-[0.3em] text-sm mb-4">Barbearia Premium</p>
+            <h1 class="font-playfair text-5xl md:text-7xl font-bold mb-6 leading-tight">Estilo que<br><span class="text-gold">Define</span> Identity</h1>
+            <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">Experimente o verdadeiro cuidado masculino. Técnicas refined, ambiente sofisticado e resultados que transformam.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                <a href="#agendamento" class="btn-gold px-8 py-4 rounded-full text-dark font-semibold text-lg w-full sm:w-auto">
+                    <i class="fas fa-calendar-alt mr-2"></i>Agendar Horário
+                </a>
+                <a href="#servicos" class="border border-gray-600 px-8 py-4 rounded-full hover:border-gold hover:text-gold transition-all text-lg w-full sm:w-auto">
+                    Ver Serviços
+                </a>
+            </div>
+            <div class="grid grid-cols-3 gap-6 max-w-xl mx-auto">
+                <div class="text-center">
+                    <p class="font-playfair text-3xl text-gold font-bold">8h</p>
+                    <p class="text-gray-500 text-sm">Seg-Sáb</p>
+                </div>
+                <div class="text-center">
+                    <p class="font-playfair text-3xl text-gold font-bold">18h</p>
+                    <p class="text-gray-500 text-sm">Domingo</p>
+                </div>
+                <div class="text-center">
+                    <p class="font-playfair text-3xl text-gold font-bold">5★</p>
+                    <p class="text-gray-500 text-sm">Avaliação</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-gold text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-20 px-4 bg-darkGray">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-gold uppercase tracking-widest text-sm mb-3">Nossos Serviços</p>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold">Serviços & Preços</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service Cards -->
+                <div class="card-service rounded-2xl p-8 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-cut text-gold text-2xl"></i>
+                        </div>
+                        <span class="text-gold font-playfair text-2xl font-bold">R$ 45</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-2">Corte Clássico</h3>
+                    <p class="text-gray-400 text-sm mb-4">Corte tradicional com acabamento impecável, includes shampoo e finalização.</p>
+                    <span class="inline-block bg-dark px-3 py-1 rounded-full text-xs text-gold"><i class="far fa-clock mr-1"></i>40 min</span>
+                </div>
+
+                <div class="card-service rounded-2xl p-8 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-user-tie text-gold text-2xl"></i>
+                        </div>
+                        <span class="text-gold font-playfair text-2xl font-bold">R$ 35</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-2">Barba Completa</h3>
+                    <p class="text-gray-400 text-sm mb-4">Modelagem e desenho precisos com toalha quente e produtos premium.</p>
+                    <span class="inline-block bg-dark px-3 py-1 rounded-full text-xs text-gold"><i class="far fa-clock mr-1"></i>30 min</span>
+                </div>
+
+                <div class="card-service rounded-2xl p-8 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-crown text-gold text-2xl"></i>
+                        </div>
+                        <span class="text-gold font-playfair text-2xl font-bold">R$ 75</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-2">Combo Real</h3>
+                    <p class="text-gray-400 text-sm mb-4">Corte + Barba + Sobrancelha. O pacote completo para quem exige mais.</p>
+                    <span class="inline-block bg-dark px-3 py-1 rounded-full text-xs text-gold"><i class="far fa-clock mr-1"></i>60 min</span>
+                </div>
+
+                <div class="card-service rounded-2xl p-8 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-child text-gold text-2xl"></i>
+                        </div>
+                        <span class="text-gold font-playfair text-2xl font-bold">R$ 35</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-2">Corte Infantil</h3>
+                    <p class="text-gray-400 text-sm mb-4">Cortes modernos para os pequenos cavalheiros. Ambiente acolhedor.</p>
+                    <span class="inline-block bg-dark px-3 py-1 rounded-full text-xs text-gold"><i class="far fa-clock mr-1"></i>35 min</span>
+                </div>
+
+                <div class="card-service rounded-2xl p-8 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-paint-brush text-gold text-2xl"></i>
+                        </div>
+                        <span class="text-gold font-playfair text-2xl font-bold">R$ 25</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-2">Sobrancelha</h3>
+                    <p class="text-gray-400 text-sm mb-4">Design profissional com técnicas avançadas para um olhar definido.</p>
+                    <span class="inline-block bg-dark px-3 py-1 rounded-full text-xs text-gold"><i class="far fa-clock mr-1"></i>15 min</span>
+                </div>
+
+                <div class="card-service rounded-2xl p-8 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-hot-tub text-gold text-2xl"></i>
+                        </div>
+                        <span class="text-gold font-playfair text-2xl font-bold">R$ 20</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-2"> Hidratação</h3>
+                    <p class="text-gray-400 text-sm mb-4">Tratamento capilar premium com produtos selecionados para seus cabelos.</p>
+                    <span class="inline-block bg-dark px-3 py-1 rounded-full text-xs text-gold"><i class="far fa-clock mr-1"></i>20 min</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="agendamento" class="py-20 px-4 bg-dark">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-gold uppercase tracking-widest text-sm mb-3">Agende Agora</p>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold">Sistema de Agendamento</h2>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="flex justify-center gap-3 mb-10">
+                <div class="step-indicator active w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm" data-step="1">1</div>
+                <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm bg-gray-800 text-gray-500" data-step="2">2</div>
+                <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm bg-gray-800 text-gray-500" data-step="3">3</div>
+            </div>
+
+            <!-- Step 1: Select Service & Barber -->
+            <div id="step1" class="booking-step">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-3 text-gold">Selecione o Serviço</label>
+                        <select id="serviceSelect" class="w-full bg-grayDark border border-gray-600 rounded-xl px-4 py-4 text-white transition-colors">
+                            <option value="">Escolha um serviço...</option>
+                            <option value="corte" data-price="45" data-time="40">Corte Clássico - R$ 45</option>
+                            <option value="barba" data-price="35" data-time="30">Barba Completa - R$ 35</option>
+                            <option value="combo" data-price="75" data-time="60">Combo Real - R$ 75</option>
+                            <option value="infantil" data-price="35" data-time="35">Corte Infantil - R$ 35</option>
+                            <option value="sobrancelha" data-price="25" data-time="15">Sobrancelha - R$ 25</option>
+                            <option value="hidratacao" data-price="20" data-time="20">Hidratação - R$ 20</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-3 text-gold">Selecione o Barbeiro</label>
+                        <select id="barberSelect" class="w-full bg-grayDark border border-gray-600 rounded-xl px-4 py-4 text-white transition-colors">
+                            <option value="">Escolha um barbeiro...</option>
+                            <option value="carlos">Carlos Silva - Especialidade: Clássicos</option>
+                            <option value="pedro">Pedro Santos - Especialidade: Degradê</option>
+                            <option value="marcos">Marcos Oliveira - Especialidade: Barba</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Date & Time -->
+            <div id="step2" class="booking-step hidden">
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-3 text-gold">Selecione a Data</label>
+                    <input type="date" id="dateInput" min="" class="w-full bg-grayDark border border-gray-600 rounded-xl px-4 py-4 text-white transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-3 text-gold">Selecione o Horário</label>
+                    <div id="timeSlots" class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-3">
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="08:00">08:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="08:30">08:30</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="09:00">09:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="09:30">09:30</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="10:00">10:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="10:30">10:30</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="11:00">11:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="11:30">11:30</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="13:00">13:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="13:30">13:30</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="14:00">14:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="14:30">14:30</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="15:00">15:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="15:30">15:30</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="16:00">16:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="16:30">16:30</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="17:00">17:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="17:30">17:30</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="18:00">18:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="18:30">18:30</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="19:00">19:00</button>
+                        <button type="button" class="time-slot border border-gray-600 rounded-lg py-3 px-2 text-sm font-medium hover:border-gold hover:text-gold transition-all" data-time="19:30">19:30</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Personal Info -->
+            <div id="step3" class="booking-step hidden">
+                <div class="grid gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-3 text-gold">Nome Completo</label>
+                        <input type="text" id="nameInput" placeholder="Seu nome completo" class="w-full bg-grayDark border border-gray-600 rounded-xl px-4 py-4 text-white placeholder-gray-500 transition-colors">
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-3 text-gold">Telefone</label>
+                            <input type="tel" id="phoneInput" placeholder="(11) 99999-9999" class="w-full bg-grayDark border border-gray-600 rounded-xl px-4 py-4 text-white placeholder-gray-500 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-3 text-gold">E-mail</label>
+                            <input type="email" id="emailInput" placeholder="seu@email.com" class="w-full bg-grayDark border border-gray-600 rounded-xl px-4 py-4 text-white placeholder-gray-500 transition-colors">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between mt-10">
+                <button id="prevBtn" class="hidden border border-gray-600 px-6 py-3 rounded-full hover:border-gold hover:text-gold transition-all">
+                    <i class="fas fa-arrow-left mr-2"></i>Voltar
+                </button>
+                <button id="nextBtn" class="btn-gold px-8 py-3 rounded-full text-dark font-semibold ml-auto disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Próximo<i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-darkGray py-16 px-4 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-10">
+                <div>
+                    <h3 class="font-playfair text-2xl font-bold text-gold mb-4">Royal<span class="text-white">Cut</span></h3>
+                    <p class="text-gray-400 text-sm mb-6">Transformando estilo desde 2015. A melhor experiência em barbearia premium da cidade.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-dark rounded-full flex items-center justify-center hover:bg-gold hover:text-dark transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-dark rounded-full flex items-center justify-center hover:bg-gold hover:text-dark transition-all">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-dark rounded-full flex items-center justify-center hover:bg-gold hover:text-dark transition-all">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Contato</h4>
+                    <div class="space-y-3 text-gray-400 text-sm">
+                        <p><i class="fas fa-map-marker-alt text-gold mr-3 w-4"></i>localização</p>
+                        <p><i class="fas fa-phone text-gold mr-3 w-4"></i>(00) 1234-5678</p>
+                        <p><i class="fab fa-whatsapp text-gold mr-3 w-4"></i>(00) 12345-6789</p>
+                        <p><i class="fas fa-envelope text-gold mr-3 w-4"></i>royalcut@gmail.com</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Horários</h4>
+                    <div class="space-y-2 text-gray-400 text-sm">
+                        <div class="flex justify-between"><span>Segunda - Sexta</span><span class="text-white">08:00 - 20:00</span></div>
+                        <div class="flex justify-between"><span>Sábado</span><span class="text-white">08:00 - 18:00</span></div>
+                        <div class="flex justify-between"><span>Domingo</span><span class="text-white">10:00 - 14:00</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 Royal Cut Barbearia Premium. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="modal-content bg-darkGray rounded-2xl p-8 max-w-md w-full border border-gold/30">
+            <div class="text-center">
+                <div class="w-20 h-20 bg-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-check text-gold text-4xl"></i>
+                </div>
+                <h3 class="font-playfair text-2xl font-bold mb-2">Agendamento Confirmado!</h3>
+                <p class="text-gray-400 mb-6">Seu horário foi reservado com sucesso.</p>
+                <div id="bookingSummary" class="bg-dark rounded-xl p-5 text-left space-y-3 text-sm"></div>
+                <div class="flex flex-col gap-3 mt-6">
+                    <a id="whatsappBtn" href="#" target="_blank" class="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 py-3 rounded-full font-semibold transition-colors">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        Enviar via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
